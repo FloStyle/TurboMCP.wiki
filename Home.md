@@ -1,12 +1,35 @@
 # TurboMCP handbook
 
-TurboMCP gives an MCP client tools for inspecting and editing a running Unreal Editor project. This handbook covers the steps you use at the editor. Start with a development project under version control and try a read before applying an edit.
+Use TurboMCP to inspect an Unreal project, make a focused change, and check the result in the editor.
 
-- [Install and connect](Install-and-connect) to a local editor and confirm the tools are available.
-- [Choose a tool](Choose-a-tool) for the question you need to answer.
-- [Inspect a Blueprint](Blueprint-inspection) with a graph search, focused reads, and captures.
-- [Work with data](Data-workflows) in Data Assets, Blueprint class defaults, and DataTables.
-- [Apply and verify an edit](Editing-and-verification) before compiling or saving.
-- [Troubleshoot](Troubleshooting) a missing tool, refused edit, or interrupted call.
+## Start with a feature
 
-TurboMCP is a development preview. The repository records compatibility and release evidence. Use the connected editor's tool schemas for the arguments and availability on your build. [Project status](https://github.com/FloStyle/TurboMCP/blob/main/docs/status.md) · [Tool reference](https://github.com/FloStyle/TurboMCP/blob/main/docs/user/tools.md) · [Pages examples](https://flostyle.github.io/TurboMCP/#examples)
+Try this request on a development project with an existing Pause and Settings menu:
+
+> Add a Settings button below Resume. Selecting Settings must open the existing Settings screen. Back must return to Pause with Settings focused. Keep Resume working.
+
+The agent first reads the menu's widgets, graphs, and input setup. It adds the button and connects the behavior. Then it compiles the changed Blueprints and tests the route in Play In Editor.
+
+| Action | What to check |
+| --- | --- |
+| Navigate to Settings | Settings receives focus. |
+| Select Settings | The Settings screen opens with the intended control focused. |
+| Press Back | Pause returns with Settings focused. |
+
+[Build and test the menu feature](Build-and-test-a-menu-feature) includes request examples, input simulation, screen captures, and stop conditions. It is an illustrative recipe, not a recorded passing demo.
+
+## Find the task you need
+
+| Your question | Start here |
+| --- | --- |
+| What happens after this Blueprint event? | [Follow the node and its connections](Blueprint-inspection). |
+| Which assets reference a texture, or which Widget Blueprints contain a button class? | [Choose the right search](Choose-a-tool#find-assets-or-widget-instances). |
+| How do I change one Data Asset field or DataTable row? | [Read, preview, and edit the value](Data-workflows). |
+| Did my edit compile and save? | [Check the separate outcomes](Editing-and-verification). |
+| Why did a tool disappear, refuse, or time out? | [Inspect the failure before retrying](Troubleshooting). |
+
+## Connect an editor
+
+[Install and connect](Install-and-connect) explains the project plugin, per-user enable setting, and local MCP connection. TurboMCP is a development preview. Use the [current engine pin](https://github.com/FloStyle/TurboMCP/blob/main/engine.lock.json) and [release status](https://github.com/FloStyle/TurboMCP/blob/main/docs/release-1.0.0.md) when choosing a build.
+
+The [field guide](https://flostyle.github.io/TurboMCP/guide.html) provides task examples and recorded graph captures. The [tool catalogue](https://flostyle.github.io/TurboMCP/#catalogue) lists source parameters and effects. Use your connected editor's schema for the exact tools available in that session.
