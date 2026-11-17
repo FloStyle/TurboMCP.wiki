@@ -1,0 +1,9 @@
+# Troubleshoot a call
+
+- **Connection failed.** Verify that the intended project is open, Unreal's local MCP server is enabled, and the client is using the connection settings for that running editor.
+- **The client connects but the tools are missing.** Check that the project plugin loaded and that the per-user **Enable TurboMCP** preference was on when the editor started. See `LogTurboMCP` in the Output Log. Restart after changes and refresh discovery. If some tools are missing, check the domain and per-tool controls.
+- **The tool received empty or invalid arguments.** Confirm the required fields from the registered schema. With direct `call_tool` requests, verify that the tool's fields are inside the inner `arguments` object. Copy exact paths, graph names, IDs, and revisions from a fresh read.
+- **The edit, compile, or save was refused.** Read the outcome for the reason. For play, simulation, or an active editor transaction, check `ReadTurboMCPEditQueue`, return to an idle editor, and inspect the pending changes before proceeding. A refusal of a later call leaves earlier edits in place.
+- **The edit timed out or disconnected.** Treat the result as unknown. Reconnect, read the specific target and dirty packages, and compare the state with the intended change before deciding whether to submit another edit. Preserve the time and log excerpts before restarting or saving.
+
+When reporting a problem, include the plugin commit, engine revision, client, tool name, sanitized arguments, and what you observed. Review log excerpts for project data or credentials before sharing. [Troubleshooting reference](https://github.com/FloStyle/TurboMCP/blob/main/docs/user/troubleshooting.md) · [Report an issue](https://github.com/FloStyle/TurboMCP/issues) · [Security reporting](https://github.com/FloStyle/TurboMCP/blob/main/SECURITY.md)
