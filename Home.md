@@ -30,6 +30,6 @@ The agent first reads the menu's widgets, graphs, and input setup. It adds the b
 
 ## Connect an editor
 
-[Install and connect](Install-and-connect) explains the project plugin, per-user enable setting, and local MCP connection. TurboMCP is a development preview. Use the [current engine pin](https://github.com/FloStyle/TurboMCP/blob/main/engine.lock.json) and [release status](https://github.com/FloStyle/TurboMCP/blob/main/docs/release-1.0.0.md) when choosing a build.
+[Install and connect](Install-and-connect) explains the project plugin, per-user enable setting, and local MCP connection. TurboMCP 1.0.0 is stable for Windows on the 5.8.4 source build; Launcher builds and Unreal 5.9 are not certified yet. Use the [current engine pin](https://github.com/FloStyle/TurboMCP/blob/main/engine.lock.json), the [1.0.0 release](https://github.com/FloStyle/TurboMCP/releases/tag/v1.0.0) and [release status](https://github.com/FloStyle/TurboMCP/blob/main/docs/release-1.0.0.md) when choosing a build.
 
 The [field guide](https://flostyle.github.io/TurboMCP/guide.html) provides task examples and recorded graph captures. The [tool catalogue](https://flostyle.github.io/TurboMCP/#catalogue) lists source parameters and effects. Use your connected editor's schema for the exact tools available in that session.
